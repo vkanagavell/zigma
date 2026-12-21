@@ -1,0 +1,26 @@
+HOW TO RUN (XAMPP)
+
+1. Start Apache and MySQL in the XAMPP control panel.
+2. Copy this whole "zigma" folder to:  C:\xampp\htdocs\zigma
+3. Create the database (pick ONE way):
+   A) phpMyAdmin > Import tab > choose  database.sql  > Go.        (easiest, includes demo users)
+   B) Open in the browser, one time, in this order:
+        http://localhost/zigma/createdb.php
+        http://localhost/zigma/createtable.php
+        http://localhost/zigma/seed.php      (then delete seed.php)
+4. Open the website:  http://localhost/zigma/      (not http://localhost/)
+
+LOGINS
+   Super Admin : admin@gmail.com     Admin@123
+   Manager     : manager@gmail.com   Manager@123
+   Employee    : employee@gmail.com  Employee@123
+
+MOBILE APP API
+   POST http://localhost/zigma/api/login.php   login_id, password, client=app   -> access_token + refresh_token
+   Send  Authorization: Bearer <access_token>  on every request.  All endpoints are in API_DOCS.md.
+   Android emulator uses  http://10.0.2.2/zigma/api/   instead of localhost.
+
+SETTINGS
+   connection.php  : database host, user, password, name
+   jwt.php         : JWT_SECRET (change it) and token lifetimes
+   session.php     : website auto sign out time (600 = 10 minutes)
