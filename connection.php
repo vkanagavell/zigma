@@ -1,14 +1,11 @@
 <?php
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
-// Database credentials.
-// For live/production, set DB_HOST, DB_PORT, DB_USER, DB_PASS, DB_NAME as environment variables
-// (recommended), or replace the fallback values below with your live database details.
-$host   = getenv('DB_HOST') ?: 'sql203.infinityfree.com';
-$port   = (int) (getenv('DB_PORT') ?: 3306);
-$user   = getenv('DB_USER') ?: 'if0_43746297';
-$pass   = getenv('DB_PASS') !== false ? getenv('DB_PASS') : 'AzWJjkYWlj6';
-$dbName = getenv('DB_NAME') ?: 'if0_43746297_zigma';
+$host   = 'localhost';
+$port   = 3306;
+$user   = 'root';
+$pass   = '';
+$dbName = 'zigma';
 
 try {
   $conn = mysqli_init();

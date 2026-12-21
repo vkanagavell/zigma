@@ -1,6 +1,6 @@
 function loginUser() {
   return $.ajax({
-    url: '/api/login.php',
+    url: 'api/login.php',
     type: 'POST',
     data: $('#loginform').serialize(),
     dataType: 'json'

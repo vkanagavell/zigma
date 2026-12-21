@@ -29,17 +29,6 @@ header("Cache-Control: no-store, no-cache, must-revalidate");
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css">
     <link rel="stylesheet" href="<?php echo asset('css/app.css'); ?>">
-    <style>
-        /* welcome bar (top right) */
-        .topbar { background: #fff; color: #1f2a30; border-bottom: 1px solid #dde2e6; padding: .6rem 1.5rem; display: flex; align-items: center; gap: .75rem; min-height: 52px; }
-        .welcome { display: flex; align-items: center; gap: .5rem; white-space: nowrap; }
-        .role-badge { background: #e3f1f4; color: #14565f; font-weight: 600; }
-        @media (max-width: 991.98px) { .topbar { background: #14313b; color: #fff; border-bottom: 0; padding: .6rem 1rem; } }
-
-        /* footer at the bottom of the page */
-        .main { display: flex; flex-direction: column; min-height: 100vh; }
-        .site-footer { margin-top: auto; padding: .9rem 1.5rem; background: #fff; border-top: 1px solid #dde2e6; color: #6b7780; font-size: .85rem; text-align: center; }
-    </style>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
@@ -80,17 +69,11 @@ header("Cache-Control: no-store, no-cache, must-revalidate");
         </aside>
 
         <main class="main flex-grow-1">
-            <div class="topbar">
-                <button class="btn btn-sm btn-outline-light d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sideMenu" aria-controls="sideMenu">
+            <div class="topbar d-lg-none">
+                <button class="btn btn-sm btn-outline-light" type="button" data-bs-toggle="offcanvas" data-bs-target="#sideMenu" aria-controls="sideMenu">
                     <i class="fa fa-bars"></i> Menu
                 </button>
-                <span class="fw-semibold d-lg-none">Zigma</span>
-
-                <div class="welcome ms-auto">
-                    <span class="d-none d-sm-inline">Welcome,</span>
-                    <strong id="welcomeName"></strong>
-                    <span class="badge role-badge" id="welcomeRole"></span>
-                </div>
+                <span class="fw-semibold">Zigma</span>
             </div>
 
             <div class="p-3 p-lg-4">
@@ -216,10 +199,6 @@ header("Cache-Control: no-store, no-cache, must-revalidate");
                 </section>
 
             </div>
-
-            <footer class="site-footer">
-                &copy; <?php echo date('Y'); ?> Zigma Global Environ Solutions Pvt Ltd. All Rights Reserved.
-            </footer>
         </main>
     </div>
 
@@ -491,17 +470,6 @@ header("Cache-Control: no-store, no-cache, must-revalidate");
     <script src="<?php echo asset('js/pages/roles.js'); ?>"></script>
     <script src="<?php echo asset('js/pages/reports.js'); ?>"></script>
     <script src="<?php echo asset('js/app.js'); ?>"></script>
-    <script>
-        // welcome text, top right: name and role of the logged in user
-        $(function () {
-            $.getJSON('api/me.php', function (res) {
-                if (!res || !res.status) return;
-                $('#welcomeName').text(res.user.name);
-                // hide the badge when it only repeats the name (for example the demo user "Super Admin")
-                $('#welcomeRole').text(res.user.role_name).toggleClass('d-none', res.user.name === res.user.role_name);
-            });
-        });
-    </script>
 </body>
 
 </html>
