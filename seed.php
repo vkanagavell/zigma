@@ -1,7 +1,10 @@
 <?php
 // Run once: creates the first Super Admin and two demo users. Delete this file afterwards.
-if (!in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1']) && php_sapi_name() != 'cli') {
-  die('Run this file only on your own computer');
+$remote   = $_SERVER['REMOTE_ADDR'] ?? '';
+$isLocal  = in_array($remote, ['127.0.0.1', '::1'], true) || php_sapi_name() === 'cli';
+$allowKey = 'zigma-seed-once'; // temporary key for live hosting; delete this file after running
+if (!$isLocal && (($_GET['key'] ?? '') !== $allowKey)) {
+  die('Blocked for safety. On live server run once as: seed.php?key=zigma-seed-once then DELETE this file. (Or import database.sql via phpMyAdmin instead.)');
 }
 require('connection.php');
 
